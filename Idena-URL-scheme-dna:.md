@@ -126,7 +126,19 @@ Request body example:
 Successful response example:
 ```
 {
-  "success": true
+  "success": true,
+  "data": {
+    "loggedout": true
+  }
+}
+```
+Failed log out response example:
+```
+{
+  "success": true,
+  "data": {
+    "loggedout": false
+  }
 }
 ```
 Fail response example:
