@@ -1,0 +1,126 @@
+# Idena URL scheme dna://
+
+Format:
+```
+dna://<version>/<method>?<parameters>
+```
+Version `v1` must be used. 
+
+There are two methods supported:
+1. Sending DNA coins: `send`
+2. Authentication with a client's public key: `signin` 
+
+## Send DNA coins 
+URL example for sending DNA coins:
+```
+dna://v1/send?address=0x01234567891...&amount=123&comment=mycomment
+```
+
+## Sign-in with Idena
+URL example for signing in with Idena public address:
+```
+dna://v1/signin?token=session_token&callback_url=https%3A%2F%2Fmywebsite.com
+```
+1. Parameter `token` is GUID string. It can be generated on the client side. 
+2. Host `mywebsite.com` has to provide methods `POST /start-session` and `POST /authenticate`.
+3. After successful authentication `callback_url` will be open in the client's browser automatically. 
+
+**Method `POST /start-session`**
+
+Request body example:
+```
+ {
+  "token": "428489af-3ca1-4861-b1c7-5f634f6466e2",
+  "address": "0xFf893698faC953dBbCdC3276e8aD13ed3267fB06"
+}
+```
+Successful response example:
+```
+{
+  "success": true,
+  "data": {
+    "nonce": "singin-0652c409-17ef-4ad6-b580-3faaefcc204d"
+  }
+}
+```
+Nonce provided in the response data must have `signin-` prefix. 
+
+Fail response example:
+```
+{
+  "success": false,
+  "error": "This is a error message"
+}
+```
+
+**Method `POST /authenticate`**
+
+Request body example:
+```
+{
+  "token": "singin-0652c409-17ef-4ad6-b580-3faaefcc204d",
+  "signature": "0xe0434ea8ff5123a570b6b7e5f1b837af4524372d4552021bfcede66219Abe00c
+                376a8c8417299be23938b9644ba922ffd36bbbdd1cdf15719da9b2af9affdec601"
+}
+```
+Successful response example:
+```
+{
+  "success": true
+}
+```
+
+Fail response example:
+```
+{
+  "success": false,
+  "error": "This is a error message"
+}
+```
+
+### Additional methods
+
+These method are not used for the Idena authentication protocol. 
+
+**Method `GET /get-account`**
+Request example:
+
+```
+/get-account?token=428489af-3ca1-4861-b1c7-5f634f6466e2
+```
+Successful response example:
+```
+{
+  "success": true,
+  "data": {
+    "address": "0xFf893698faC953dBbCdC3276e8aD13ed3267fB06"
+  }
+}
+```
+Fail response example:
+```
+{
+  "success": false,
+  "error": "This is a error message"
+}
+```
+**Method `POST /logout`**
+Request body example:
+```
+{
+  "token": "428489af-3ca1-4861-b1c7-5f634f6466e2",
+}
+```
+Successful response example:
+```
+{
+  "success": true
+}
+```
+Fail response example:
+```
+{
+  "success": false,
+  "error": "This is a error message"
+}
+```
