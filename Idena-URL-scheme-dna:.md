@@ -66,11 +66,23 @@ Request body example:
 Successful response example:
 ```
 {
-  "success": true
+  "success": true,
+  "data": {
+    "authenticated": true
+  }
 }
 ```
-
+Failed authentication response example:
+```
+{
+  "success": true,
+  "data": {
+    "authenticated": false
+  }
+}
+```
 Fail response example:
+
 ```
 {
   "success": false,
