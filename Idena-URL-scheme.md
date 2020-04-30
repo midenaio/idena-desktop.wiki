@@ -20,11 +20,17 @@ dna://v1/send?address=0x01234567891...&amount=123&comment=mycomment
 ## Sign-in with Idena
 URL example for signing in with Idena public address:
 ```
-dna://v1/signin?token=session_token&callback_url=https%3A%2F%2Fmywebsite.com
+dna://v1/signin?token=session_token&callback_url=https%3A%2F%2Fmywebsite.com&authorization_endpoint=
 ```
 1. Parameter `token` is GUID string. It can be generated in the client's browser. 
-2. Host `mywebsite.com` has to provide methods `POST /start-session` and `POST /authenticate`.
-3. After successful authentication `callback_url` will be opened in the client's browser automatically. 
+
+2. Parameter `nonce_endpoint` specifies url for the POST method to get a random nonce from the backend. 
+See example `POST /start-session` method below.
+
+3. Parameter `authentication_endpoint` provides url for the POST method for the authentication. 
+See example `POST /authenticate` method below.
+
+4. After successful authentication `callback_url` will be opened in the client's browser automatically. 
 
 **Method `POST /start-session`**
 
@@ -40,7 +46,7 @@ Successful response example:
 {
   "success": true,
   "data": {
-    "nonce": "singin-0652c409-17ef-4ad6-b580-3faaefcc204d"
+    "nonce": "signin-0652c409-17ef-4ad6-b580-3faaefcc204d"
   }
 }
 ```
