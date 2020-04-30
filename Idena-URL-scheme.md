@@ -1,6 +1,7 @@
 # Idena URL scheme dna://
 
-Format:
+Idena app supports handling links having the following format:
+
 ```
 dna://<version>/<method>?<parameters>
 ```
