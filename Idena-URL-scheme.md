@@ -22,8 +22,8 @@ URL example for signing in with Idena public address:
 ```
 dna://v1/signin?token=session_token&
                 callback_url=https%3A%2F%2Fmywebsite.com&
-                nonce_endpoint=https%3A%2F%2Fmywebsite.com/start-session&
-                authentication_endpoint=https%3A%2F%2Fmywebsite.com/authenticate
+                nonce_endpoint=https%3A%2F%2Fmywebsite.com/auth/v1/start-session&
+                authentication_endpoint=https%3A%2F%2Fmywebsite.com/auth/v1/authenticate
 ```
 1. Parameter `token` is GUID string. It can be generated in the client's browser. 
 
