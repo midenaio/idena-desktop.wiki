@@ -22,7 +22,7 @@ URL example for signing in with Idena public address:
 ```
 dna://v1/signin?token=session_token&callback_url=https%3A%2F%2Fmywebsite.com
 ```
-1. Parameter `token` is GUID string. It can be generated on the client side. 
+1. Parameter `token` is GUID string. It can be generated in the client's browser. 
 2. Host `mywebsite.com` has to provide methods `POST /start-session` and `POST /authenticate`.
 3. After successful authentication `callback_url` will be opened in the client's browser automatically. 
 
