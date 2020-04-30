@@ -30,7 +30,7 @@ dna://v1/signin?token=session_token&
 2. Parameter `nonce_endpoint` specifies url for the POST method to get a random nonce from the backend. 
 See example `POST /start-session` method below.
 
-3. Parameter `authentication_endpoint` provides url for the POST method for the authentication. 
+3. Parameter `authentication_endpoint` specifies url for the POST method for the authentication. 
 See example `POST /authenticate` method below.
 
 4. After successful authentication `callback_url` will be opened in the client's browser automatically. 
