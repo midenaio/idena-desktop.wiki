@@ -3,7 +3,7 @@
 Idena app supports handling links having the following format:
 
 ```
-dna://<version>/<method>?<parameters>
+dna://<method>/<version>?<parameters>
 ```
 Version `v1` must be used. 
 
@@ -14,13 +14,13 @@ There are two methods supported:
 ## Send DNA coins 
 URL example for sending DNA coins:
 ```
-dna://v1/send?address=0x01234567891...&amount=123&comment=mycomment
+dna://send/v1?address=0x01234567891...&amount=123&comment=mycomment
 ```
 
 ## Sign-in with Idena
 URL example for signing in with Idena public address:
 ```
-dna://v1/signin?token=session_token&
+dna://signin/v1?token=session_token&
                 callback_url=https%3A%2F%2Fmywebsite.com&
                 nonce_endpoint=https%3A%2F%2Fmywebsite.com/auth/v1/start-session&
                 authentication_endpoint=https%3A%2F%2Fmywebsite.com/auth/v1/authenticate
