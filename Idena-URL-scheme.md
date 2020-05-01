@@ -27,13 +27,17 @@ dna://signin/v1?token=session_token&
 ```
 1. `token` is GUID string. It can be generated in the client's browser. 
 
-2. `nonce_endpoint` specifies url for the POST method to get a random nonce from the backend. 
+2. `nonce_endpoint` specifies url for the POST method to get a random nonce from the website server. 
+
+Successful response with a random nonce has to be provided. Nonce must have `signin-` prefix. 
 See example `POST /start-session` method below.
 
 3. `authentication_endpoint` specifies url for the POST method for the authentication. 
+
+Successful response with `authenticated` flag has to be provided. 
 See example `POST /authenticate` method below.
 
-4. `callback_url` specifies url will be opened in the client's browser after successful authentication. 
+4. `callback_url` specifies url that will be opened in the client's browser automatically after successful authentication. 
 
 **Method `POST /start-session`**
 
@@ -69,7 +73,7 @@ Request body example:
 ```
 {
   "token": "singin-0652c409-17ef-4ad6-b580-3faaefcc204d",
-  "signature": "0xe0434ea8ff5123a570b6b7e5f1b837af4524372d4552021bfcede66219Abe00c
+  "signature": "0xe0434ea8ff5123a570b6b7e5f1b837af4524372d4552021bfcede66219abe00c
                 376a8c8417299be23938b9644ba922ffd36bbbdd1cdf15719da9b2af9affdec601"
 }
 ```
