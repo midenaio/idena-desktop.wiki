@@ -25,15 +25,15 @@ dna://signin/v1?token=session_token&
             nonce_endpoint=https%3A%2F%2Fmywebsite.com%2Fauth%2Fv1%2Fstart-session&
             authentication_endpoint=https%3A%2F%2Fmywebsite.com%2Fauth%2Fv1%2Fauthenticate
 ```
-1. Parameter `token` is GUID string. It can be generated in the client's browser. 
+1. `token` is GUID string. It can be generated in the client's browser. 
 
-2. Parameter `nonce_endpoint` specifies url for the POST method to get a random nonce from the backend. 
+2. `nonce_endpoint` specifies url for the POST method to get a random nonce from the backend. 
 See example `POST /start-session` method below.
 
-3. Parameter `authentication_endpoint` specifies url for the POST method for the authentication. 
+3. `authentication_endpoint` specifies url for the POST method for the authentication. 
 See example `POST /authenticate` method below.
 
-4. After successful authentication `callback_url` will be opened in the client's browser automatically. 
+4. `callback_url` specifies url will be opened in the client's browser after successful authentication. 
 
 **Method `POST /start-session`**
 
