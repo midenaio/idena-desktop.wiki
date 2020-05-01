@@ -1,4 +1,4 @@
-# Idena URL scheme dna://
+# Idena app URL scheme dna://
 
 Idena app supports handling links having the following format:
 
@@ -38,6 +38,8 @@ Successful response with `authenticated` flag has to be provided.
 See example `POST /authenticate` method below.
 
 4. `callback_url` specifies url that will be opened in the client's browser automatically after successful authentication. 
+
+![Sign-in with Idena](https://idena.io/images/SignInWithIdena2.png)
 
 **Method `POST /start-session`**
 
