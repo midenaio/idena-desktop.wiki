@@ -1,11 +1,11 @@
-# Idena app URL scheme dna://
+# Idena app URL scheme `dna://`
 
 Idena app supports handling links having the following format:
 
 ```
 dna://<method>/<version>?<parameters>
 ```
-Version `v1` must be used. 
+Currently version `v1` must be used. 
 
 There are two methods supported:
 1. Sending DNA coins: `send`
